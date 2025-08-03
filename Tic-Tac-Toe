@@ -1,0 +1,98 @@
+package com.arrays;
+import java.util.Scanner;
+
+public class Tic_toc_toe {
+static Scanner s = new Scanner(System.in);
+		    static char[][] arr = { { ' ', ' ', ' ' }, { ' ', ' ', ' ' }, { ' ', ' ', ' ' } };
+		    static char player = 'X';
+
+		    // ANSI color codes for terminal
+		    public static final String RESET = "\u001B[0m";
+		    public static final String RED = "\u001B[31m";
+		    public static final String BLUE = "\u001B[34m";
+		    public static final String GREEN = "\u001B[32m";
+		    public static final String YELLOW = "\u001B[33m";
+		    public static final String CYAN = "\u001B[36m";
+
+		    public static void main(String[] args) {
+		        printBoard();
+		        System.out.println(GREEN + "Start your game!!!!!" + RESET);
+		        while (true) {
+		            System.out.println(YELLOW + player + "'s turn:" + RESET);
+		            System.out.print("Choose row (0-2): ");
+		            int row = s.nextInt();
+		            System.out.print("Choose col (0-2): ");
+		            int col = s.nextInt();
+
+		            if (row < 0 || row > 2 || col < 0 || col > 2 || arr[row][col] != ' ') {
+		                System.out.println(RED + "Invalid move! Try again." + RESET);
+		                continue;
+		            }
+
+		            arr[row][col] = player;
+		            printBoard();
+
+		            if (checkWinner()) {
+		                System.out.println(CYAN + player + " is the winner!!! 🎉" + RESET);
+		                break;
+		            }
+
+		            if (isFull()) {
+		                System.out.println(BLUE + "Board is full. It's a draw match!" + RESET);
+		                break;
+		            }
+
+		            // Switch players
+		            player = (player == 'X') ? 'O' : 'X';
+		        }
+		    }
+
+		    private static boolean isFull() {
+		        for (int i = 0; i < arr.length; i++) {
+		            for (int j = 0; j < arr.length; j++) {
+		                if (arr[i][j] == ' ') {
+		                    return false;
+		                }
+		            }
+		        }
+		        return true;
+		    }
+
+		    private static boolean checkWinner() {
+		        // Check rows and columns
+		        for (int i = 0; i < 3; i++) {
+		            if (arr[i][0] == player && arr[i][1] == player && arr[i][2] == player)
+		                return true;
+		            if (arr[0][i] == player && arr[1][i] == player && arr[2][i] == player)
+		                return true;
+		        }
+
+		        // Check diagonals
+		        if (arr[0][0] == player && arr[1][1] == player && arr[2][2] == player)
+		            return true;
+		        if (arr[0][2] == player && arr[1][1] == player && arr[2][0] == player)
+		            return true;
+
+		        return false;
+		    }
+
+		    private static void printBoard() {
+		        System.out.println("---------");
+		        for (int i = 0; i < arr.length; i++) {
+		            System.out.print("|");
+		            for (int j = 0; j < arr.length; j++) {
+		                char c = arr[i][j];
+		                if (c == 'X') {
+		                    System.out.print(RED + "X" + RESET + " |");
+		                } else if (c == 'O') {
+		                    System.out.print(BLUE + "O" + RESET + " |");
+		                } else {
+		                    System.out.print("  |");
+		                }
+		            }
+		            System.out.println("\n---------");
+		        }
+		    }
+		
+
+	}
